@@ -62,6 +62,18 @@ require("ibl").setup({
     scope = { enabled = false },
 })
 
+-- Strip `nocombine` which ibl forces onto its generated groups
+vim.schedule(function()
+    for _, name in ipairs({ "@ibl.indent.char.1", "@ibl.whitespace.char.1" }) do
+        local hl = vim.api.nvim_get_hl(0, { name = name, link = false })
+        if next(hl) then
+            hl.nocombine = false
+            hl.cterm = nil
+            vim.api.nvim_set_hl(0, name, hl)
+        end
+    end
+end)
+
 ---- Rainbow Delimiters ----
 require("rainbow-delimiters.setup").setup({
     strategy = {
