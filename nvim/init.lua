@@ -1,24 +1,16 @@
--- vim ui2
-require("vim._core.ui2").enable({
-    enable = true,
-    msg = {
-        target = "cmd",
-        pager  = { height = 0.5 },
-        dialog = { height = 0.5 },
-        cmd    = { height = 0.5 },
-        msg    = { height = 0.5, timeout = 4500 },
-    },
-})
-
-vim.cmd.colorscheme "alistheme"
-
--- Core Config
+-- Core Settings
 require("alisvim.core.options")
+require("vim._core.ui2").enable({
+    msg = { targets = { progress = "msg" } }
+})
+require("alisvim.core.filetypes")
 require("alisvim.core.autocmds")
 require("alisvim.core.keymaps")
 require("alisvim.core.pack")
 
--- Plugins Config
+vim.cmd.colorscheme "alistheme"
+
+-- Plugin Settings
 require("alisvim.plugins.mini")
 require("alisvim.plugins.treesitter")
 require("alisvim.plugins.bars")

@@ -23,7 +23,7 @@ local function my_on_attach(bufnr)
     api.map.on_attach.default(bufnr)
 
     -- Remove the default <C-v> mapping
-    vim.keymap.del("n", "<C-v>", { buffer = bufnr })
+    vim.keymap.del("n", "<C-v>", { buf = bufnr })
 
     -- Remap vertical split to another key
     vim.keymap.set("n", "<C-s>", api.node.open.vertical, opts("Open: Vertical Split"))

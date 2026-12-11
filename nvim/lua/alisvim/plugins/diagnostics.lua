@@ -71,7 +71,7 @@ vim.keymap.set(
 vim.api.nvim_create_autocmd("LspAttach", {
     callback = function(ev)
         local map = function(mode, lfs, rhs, desc)
-            vim.keymap.set(mode, lfs, rhs, { buffer = ev.buf, desc = desc })
+            vim.keymap.set(mode, lfs, rhs, { buf = ev.buf, desc = desc })
         end
 
         map( "n", "<leader>xx",
@@ -123,15 +123,6 @@ vim.keymap.set("n", "<leader>ll", function()
 end, { desc = "Toggle loclist", })
 
 ---- Lsp Progress ----
-local ui = require("vim._core.ui2")
-ui.enable({
-    msg = {
-        targets = {
-            progress = "msg",
-        },
-    },
-})
-
 local frames = { "⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏" }
 local i_frame = 0
 

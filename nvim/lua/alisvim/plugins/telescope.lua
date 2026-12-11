@@ -84,6 +84,6 @@ vim.keymap.set("n", "<leader>fn", "<cmd>Telescope notify<CR>", { desc = "Search 
 -- Keymaps when LSP is attached
 vim.api.nvim_create_autocmd("LspAttach", {
     callback = function(ev)
-        vim.keymap.set("n", "<leader>fd", builtin.diagnostics, { buffer = ev.buf, desc = "Workspace diagnostics" })
+        vim.keymap.set("n", "<leader>fd", builtin.diagnostics, { buf = ev.buf, desc = "Workspace diagnostics" })
     end,
 })

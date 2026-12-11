@@ -67,8 +67,9 @@ vim.schedule(function()
     for _, name in ipairs({ "@ibl.indent.char.1", "@ibl.whitespace.char.1" }) do
         local hl = vim.api.nvim_get_hl(0, { name = name, link = false })
         if next(hl) then
-            hl.nocombine = false
+            hl.nocombine = nil
             hl.cterm = nil
+            ---@cast hl any
             vim.api.nvim_set_hl(0, name, hl)
         end
     end

@@ -1,4 +1,20 @@
-local function split_maxmin()
+vim.g.mapleader = " "
+
+-- Delete text without saving to any register
+-- vim.keymap.set({ "n", "x" }, "<leader>d", [["_d]], { desc = "delete without yanking" })
+
+vim.keymap.set("n", "<Esc>", function()
+    vim.cmd.nohlsearch()
+    local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+    vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+end, { desc = "Clear search highlights and multicursors" })
+
+-- Window management
+vim.keymap.set("n", "<leader>sv", "<C-w>v", { desc = "Split window vertically" })
+vim.keymap.set("n", "<leader>sh", "<C-w>s", { desc = "Split window horizontally" })
+vim.keymap.set("n", "<leader>se", "<C-w>=", { desc = "Make splits equal size" })
+vim.keymap.set("n", "<leader>sx", "<cmd>close<CR>", { desc = "Close current split" })
+vim.keymap.set("n", { "<leader>sm", "<F3>" }, function()
     if vim.w.maximized then
         vim.cmd("wincmd =")
         vim.w.maximized = false
@@ -6,22 +22,7 @@ local function split_maxmin()
         vim.cmd("wincmd | | wincmd _")
         vim.w.maximized = true
     end
-end
-
-vim.g.mapleader = " "
-
--- delete text without saving to any register
--- vim.keymap.set({ "n", "x" }, "<leader>d", [["_d]], { desc = "delete without yanking" })
-
-vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "clear search highlights" })
-
--- window management
-vim.keymap.set("n", "<leader>sv", "<C-w>v", { desc = "Split window vertically" })
-vim.keymap.set("n", "<leader>sh", "<C-w>s", { desc = "Split window horizontally" })
-vim.keymap.set("n", "<leader>se", "<C-w>=", { desc = "Make splits equal size" })
-vim.keymap.set("n", "<leader>sx", "<cmd>close<CR>", { desc = "Close current split" })
-vim.keymap.set("n", "<leader>sm", split_maxmin, { desc = "Maximize/minimize split" })
-vim.keymap.set("n", "<F3>", split_maxmin, { desc = "Maximize/minimize split" })
+end, { desc = "Maximize/minimize split" })
 
 vim.keymap.set("n", "<C-Up>", "<cmd>resize -2<CR>", { desc = "Decrease window height" })
 vim.keymap.set("n", "<C-Down>", "<cmd>resize +2<CR>", { desc = "Increase window height" })
@@ -61,17 +62,16 @@ vim.keymap.set("n", "<C-u>", "<C-u>zz", { desc = "Move up in buffer with cursor 
 
 vim.keymap.set("n", "n", "nzzzv", { desc = "Next search result is cursor centered" })
 vim.keymap.set("n", "N", "Nzzzv", { desc = "Previous search result is cursor centered" })
-
-vim.keymap.set("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]], { desc = "Replace word cursor is on globally" })
+vim.keymap.set("n", "<C-n>", "Qn", { remap = true, desc = "Add multicursor and jump to next match" })
 
 -- Clear qflist and loclist
 vim.keymap.set("n", "<leader>qc", function()
-    vim.fn.setqflist({})
+    vim.fn.setqflist({}, "f")
     vim.notify("Quickfix list cleared", vim.log.levels.INFO)
 end, { desc = "Clear quickfix list"})
 
 vim.keymap.set("n", "<leader>lc", function()
-    vim.fn.setloclist(0, {})
+    vim.fn.setloclist(0, {}, "f")
     vim.notify("location list cleared", vim.log.levels.INFO)
 end, { desc = "Clear loclist"})
 

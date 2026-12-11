@@ -16,7 +16,7 @@ require("mason").setup({
             package_uninstalled = "✗",
         },
         border = "rounded",
-    };
+    },
 })
 
 local servers = {
@@ -146,7 +146,7 @@ conform.setup({
 vim.api.nvim_create_autocmd("LspAttach", {
     callback = function(ev)
         local map = function(mode, lfs, rhs, desc)
-            vim.keymap.set(mode, lfs, rhs, { buffer = ev.buf, desc = desc })
+            vim.keymap.set(mode, lfs, rhs, { buf = ev.buf, desc = desc })
         end
 
         map("n", "gd",          "<cmd>Lspsaga goto_definition<CR>", "Go to definition")

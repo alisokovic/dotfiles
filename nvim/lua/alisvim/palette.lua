@@ -13,7 +13,7 @@ return {
     flamingo  = "#f2cdcd",
     pink      = "#f5c2e7",
     mauve     = "#cba6f7",
-    muave_drk = "#493d6b",
+    mauve_drk = "#493d6b",
     dark_red  = "#c9476c",
     red       = "#f38ba8",
     maroon    = "#eba0ac",

@@ -4,11 +4,10 @@ local function augroup(name)
 end
 
 -- Highlight selection on yank
-vim.api.nvim_create_autocmd("TextYankPost", {
-    group = augroup("highlight_yank"),
-    pattern = "*",
+vim.api.nvim_create_autocmd({ "TextYankPost", "TextPutPost" }, {
+    group = augroup("highlight_yank_put"),
     callback = function()
-        vim.hl.on_yank({ timeout = 250, visual = true })
+        vim.hl.hl_op({ timeout = 250 })
     end,
 })
 
@@ -16,7 +15,11 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 vim.api.nvim_create_autocmd("FileType", {
     group = augroup("vertical_help"),
     pattern = "help",
-    command = "wincmd L",
+    callback = function(ev)
+        if vim.bo[ev.buf].buftype == "help" then
+            vim.cmd("wincmd L")
+        end
+    end,
 })
 
 -- Auto resize splits when terminal window is resized
@@ -33,29 +36,22 @@ vim.api.nvim_create_autocmd("VimResized", {
 vim.api.nvim_create_autocmd("FileType", {
     group = augroup("no_auto_comment"),
     callback = function()
-        vim.opt_local.formatoptions:remove({ "c", "r", "o" })
-    end,
-})
-
--- syntax highlighting for dotenv files
-vim.api.nvim_create_autocmd("BufRead", {
-    group = augroup("dotenv_ft"),
-    pattern = { ".env", ".env.*" },
-    callback = function()
-        vim.bo.filetype = "dosini"
+        vim.cmd.setlocal("formatoptions-=cro")
     end,
 })
 
 -- Show cursorline only in active window
-vim.api.nvim_create_autocmd({ "WinEnter", "BufEnter"}, {
-    group = augroup("active_cursorLine"),
+local cursorline_group = augroup("active_cursorline")
+
+vim.api.nvim_create_autocmd({ "WinEnter", "BufEnter" }, {
+    group = cursorline_group,
     callback = function()
         vim.opt_local.cursorline = true
     end,
 })
 
-vim.api.nvim_create_autocmd({ "WinLeave", "BufLeave"}, {
-    group = "user_active_cursorLine",
+vim.api.nvim_create_autocmd({ "WinLeave", "BufLeave" }, {
+    group = cursorline_group,
     callback = function()
         vim.opt_local.cursorline = false
     end,
@@ -77,7 +73,7 @@ vim.api.nvim_create_autocmd("FileType", {
     pattern = { "help", "qf", "man", "checkhealth", "query", "startuptime" },
     callback = function(ev)
         vim.bo[ev.buf].buflisted = false
-        vim.keymap.set("n", "q", "<cmd>close<cr>", { buffer = ev.buf, silent = true })
+        vim.keymap.set("n", "q", "<cmd>close<cr>", { buf = ev.buf, silent = true })
     end,
 })
 
@@ -87,9 +83,8 @@ vim.api.nvim_create_autocmd("FileType", {
     pattern = { "pager", "dialog" },  -- can also add "msg"
     callback = function(ev)
         vim.schedule(function()
-            local ui2 = require("vim._core.ui2")
-            local win = (ui2.wins and ui2.wins[ev.match]) or vim.fn.bufwinid(ev.buf)
-            if not win or win == -1 or not vim.api.nvim_win_is_valid(win) then
+            local win = vim.fn.bufwinid(ev.buf)
+            if win == -1 or not vim.api.nvim_win_is_valid(win) then
                 return
             end
             if vim.api.nvim_win_get_config(win).relative == "" then

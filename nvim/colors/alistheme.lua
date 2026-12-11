@@ -4,6 +4,7 @@ if vim.fn.exists("syntax_on") == 1 then
     vim.cmd("syntax reset")
 end
 
+vim.o.background = "dark"
 vim.g.colors_name = "alistheme"
 
 local palette = require("alisvim.palette")
@@ -17,10 +18,11 @@ local highlights = {
     Folded       = { fg = palette.overlay1, bg = palette.surface0, italic = true },
     EndOfBuffer  = { fg = palette.surface1, bg = palette.none },
     LineNr       = { fg = palette.overlay0, bg = palette.none },
+    MCursor      = { fg = palette.surface0, bg = palette.cursor, bold = true },
     CursorLineNr = { fg = palette.peach, bold = true},
     MatchParen   = { fg = palette.peach, bg = palette.surface1, bold = true },
     NonText      = { fg = palette.surface2 },
-    WhiteSpace   = { fg = palette.surface2 },
+    Whitespace   = { fg = palette.surface2 },
 
     -- WinBar & Window Headers
     WinBar          = { fg = palette.text, bg = palette.none },
@@ -28,21 +30,23 @@ local highlights = {
     StatusLine      = { fg = palette.text, bg = palette.none },
     StatusLineNC    = { fg = palette.surface0, bg = palette.none },
     WinSeparator    = { fg = palette.surface0, bg = palette.none },
-    VertSplit       = { fg = palette.surface0, bg = palette.none },
 
     -- Selections & Cursor line
-    CursorLine   = { bg = palette.none, underline = true, sp = palette.peach },
-    ColorColumn  = { bg = palette.surface0 },
-    Visual       = { bg = palette.muave_drk, bold = true },
-    Search       = { fg = palette.surface0, bg = palette.yellow },
-    CurSearch    = { fg = palette.surface0, bg = palette.red, bold = true },
-    IncSearch    = { fg = palette.surface0, bg = palette.peach },
-    Substitute   = { fg = palette.surface0, bg = palette.pink, bold = true },
+    CursorLine     = { bg = palette.none, underline = true, sp = palette.peach },
+    CursorLineSign = { link = "SignColumn", underline = true, sp = palette.peach },
+    CursorLineFold = { link = "FoldColumn", underline = true, sp = palette.peach },
+    ColorColumn    = { bg = palette.surface0 },
+    Visual         = { bg = palette.mauve_drk, bold = true },
+    Search         = { fg = palette.surface0, bg = palette.yellow },
+    CurSearch      = { fg = palette.surface0, bg = palette.red, bold = true },
+    IncSearch      = { fg = palette.surface0, bg = palette.peach },
+    Substitute     = { fg = palette.surface0, bg = palette.pink, bold = true },
 
     -- Floating Windows
     NormalFloat  = { fg = palette.text, bg = palette.none },
     FloatBorder  = { fg = palette.blue, bg = palette.none },
     FloatTitle   = { fg = palette.mauve, bg = palette.none, bold = true },
+    FloatFooter  = { fg = palette.subtext0, bg = palette.none, italic = true },
     FloatShadow  = { bg = palette.none },
 
     -- Completition Popup Menu
@@ -155,7 +159,7 @@ local highlights = {
     DiagnosticVirtualTextInfo    = { fg = palette.sky, bg = palette.none },
     DiagnosticVirtualTextHint    = { fg = palette.teal, bg = palette.none },
 
-    -- Underlines / Undercurls under problematic code
+    -- Underlines / Underline under problematic code
     DiagnosticUnderlineError     = { underline = true, sp = palette.dark_red },
     DiagnosticUnderlineWarn      = { underline = true, sp = palette.yellow },
     DiagnosticUnderlineInfo      = { underline = true, sp = palette.sky },
@@ -204,9 +208,6 @@ local highlights = {
     MiniIndentscopeSymbol    = { fg = palette.lavender },
     IblIndent                = { link = "LineNr" },
     IblWhitespace            = { link = "LineNr" },
-
-    -- Mini.completion Signature Hint
-    MiniCompletionActiveParameter  = { underline = true, sp = palette.peach },
 
     -- Gitsigns SignColumn Highlights
     GitSignsAdd              = { fg = palette.green, bg = palette.none },
