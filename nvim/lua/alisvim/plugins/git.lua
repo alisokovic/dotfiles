@@ -15,7 +15,7 @@ require("gitsigns").setup({
         -- Navigation
         map("n", "]h", function()
             if vim.wo.diff then
-                vim.cmd.normal({ "]c", bang = true })
+                vim.cmd.normal({ vim.v.count1 .. "]c", bang = true })
             else
                 gs.nav_hunk("next")
             end
@@ -23,7 +23,7 @@ require("gitsigns").setup({
 
         map("n", "[h", function()
             if vim.wo.diff then
-                vim.cmd.normal({ "[c", bang = true })
+                vim.cmd.normal({ vim.v.count1 .. "[c", bang = true })
             else
                 gs.nav_hunk("prev")
             end
@@ -46,18 +46,25 @@ require("gitsigns").setup({
         map("n", "<leader>hp", gs.preview_hunk, "Preview hunk")
         map("n", "<leader>hi", gs.preview_hunk_inline, "Preview hunk inline")
 
-        map("n", "<leader>hd", gs.diffthis, "Diff this")
+        map("n", "<leader>hd", gs.diffthis, "Diff buffer")
         map("n", "<leader>hD", function()
             gs.diffthis("~")
-        end, "Diff this ~")
+        end, "Diff workspace")
 
-        map("n", "<leader>hb", function()
-            gs.blame_line({ full = true })
-        end, "Blame line")
-        map("n", "<leader>hB", gs.toggle_current_line_blame, "Toggle line blame")
+        map("n", "<leader>hb", gs.blame_line, "Blame line")
+        map("n", "<leader>hB", gs.blame, "Blame buffer")
+
+        map("n", "<leader>hq", gs.setqflist, "Buffer hunks to qflist")
+        map("n", "<leader>hQ", function()
+            gs.setqflist("all")
+        end, "Workspace hunks to qflist")
+
+        -- Toggles
+        map("n", "<leader>hl", gs.toggle_current_line_blame, "Toggle line blame")
+        map("n", "<leader>hw", gs.toggle_word_diff, "Toggle word diff")
 
         -- Text object
-        map({ "o", "x" }, "ih", ":<C-U>Gitsigns select_hunk<CR>", "Gitsigns select hunk")
+        map({ "o", "x" }, "ih", gs.select_hunk, "Select hunk")
     end,
 })
 

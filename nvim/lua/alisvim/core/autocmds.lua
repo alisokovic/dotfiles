@@ -4,7 +4,7 @@ local function augroup(name)
 end
 
 -- Highlight selection on yank
-vim.api.nvim_create_autocmd({ "TextYankPost", "TextPutPost" }, {
+vim.api.nvim_create_autocmd("TextYankPost", {
     group = augroup("highlight_yank_put"),
     callback = function()
         vim.hl.hl_op({ timeout = 250 })
